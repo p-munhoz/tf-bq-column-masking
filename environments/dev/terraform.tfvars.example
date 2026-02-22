@@ -1,0 +1,32 @@
+# Copy this file to terraform.tfvars and fill in your values.
+# terraform.tfvars is gitignored — never commit real emails or project IDs.
+
+project_id = "your-gcp-project-id"
+
+# Must match your BigQuery dataset location.
+# Use "eu" or "us" for multi-region, or a specific region like "europe-west1".
+region = "eu"
+
+# Users/groups/service accounts who see masked email values (SHA256)
+email_masked_reader_members = [
+  "user:analyst@company.com",
+  "group:data-analysts@company.com",
+  # "serviceAccount:looker-sa@your-project.iam.gserviceaccount.com",
+]
+
+# Users/groups/service accounts who see masked salary values (NULL)
+salary_masked_reader_members = [
+  # "user:analyst@company.com",
+]
+
+# Users/groups who bypass masking on email and see cleartext email
+email_fine_grained_reader_members = [
+  # "user:hr-admin@company.com",
+]
+
+# Users/groups who bypass masking on salary and see cleartext salary
+# Grant sparingly!
+salary_fine_grained_reader_members = [
+  "user:hr-admin@company.com",
+  # "group:hr-team@company.com",
+]
